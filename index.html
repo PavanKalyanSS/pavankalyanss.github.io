@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pavan Kalyan | Grid & PV Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #070E1C;
+  --bg2: #0C1528;
+  --bg3: #101D36;
+  --blue: #3D9EFF;
+  --blue2: #1A7FE8;
+  --cyan: #00D4FF;
+  --green: #00FF88;
+  --orange: #FF8C42;
+  --white: #EEF2FF;
+  --gray: #7A8BAD;
+  --gray2: #4A5A7A;
+  --border: rgba(61,158,255,0.14);
+  --card: rgba(12,21,40,0.95);
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-hover: 0 20px 60px rgba(61,158,255,0.18), 0 0 0 1px rgba(61,158,255,0.2);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--white); font-family:'Inter',sans-serif; overflow-x:hidden; }
+
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image:radial-gradient(circle, rgba(61,158,255,0.07) 1px, transparent 1px);
+  background-size:30px 30px; pointer-events:none; z-index:0;
+}
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--blue2); border-radius:2px; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 60px; height:64px;
+  background:rgba(7,14,28,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all 0.3s;
+}
+nav.scrolled { box-shadow:0 4px 30px rgba(0,0,0,0.5); }
+.nav-logo { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1rem; color:var(--white); letter-spacing:-0.5px; }
+.nav-logo span { color:var(--blue); }
+.nav-links { display:flex; gap:28px; list-style:none; }
+.nav-links a { color:var(--gray); text-decoration:none; font-size:0.8rem; font-weight:500; letter-spacing:0.3px; transition:color 0.2s; position:relative; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:var(--blue); border-radius:1px; transition:width 0.3s; }
+.nav-links a:hover { color:var(--blue); }
+.nav-links a:hover::after { width:100%; }
+.nav-right { display:flex; align-items:center; gap:12px; }
+.nav-cta { padding:8px 20px; background:var(--blue); color:white; border:none; border-radius:6px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.8rem; cursor:pointer; text-decoration:none; transition:all 0.3s; }
+.nav-cta:hover { background:var(--blue2); transform:translateY(-1px); }
+
+/* LANGUAGE TOGGLE - clean pill below nav */
+.lang-bar {
+  position:fixed; top:72px; left:50%; transform:translateX(-50%);
+  z-index:190;
+  display:flex; align-items:center; gap:0;
+  background:rgba(12,21,40,0.97);
+  border:1px solid var(--border);
+  border-radius:100px; padding:4px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  backdrop-filter:blur(20px);
+}
+.lang-pill {
+  padding:6px 18px; border:none; border-radius:100px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.75rem; font-weight:600;
+  cursor:pointer; transition:all 0.25s;
+  letter-spacing:0.5px; display:flex; align-items:center; gap:5px;
+}
+.lang-pill.active { background:var(--blue); color:white; box-shadow:0 2px 10px rgba(61,158,255,0.4); }
+.lang-pill:not(.active) { background:transparent; color:var(--gray); }
+.lang-pill:not(.active):hover { color:var(--white); }
+
+/* Translation system */
+.de { display:initial; }
+.en { display:none; }
+html[lang="en"] .de { display:none; }
+html[lang="en"] .en { display:initial; }
+.de-block { display:block; }
+.en-block { display:none; }
+html[lang="en"] .de-block { display:none; }
+html[lang="en"] .en-block { display:block; }
+
+/* HERO */
+.hero {
+  position:relative; z-index:1;
+  min-height:100vh;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:60px;
+  padding:130px 60px 80px;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 16px;
+  background:rgba(61,158,255,0.1);
+  border:1px solid rgba(61,158,255,0.25);
+  border-radius:100px;
+  font-size:0.72rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--blue); margin-bottom:24px;
+  opacity:0; animation:fadeUp 0.7s ease 0.2s forwards;
+}
+.hero-name {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.8rem,5vw,4.5rem);
+  font-weight:700; letter-spacing:-2px; line-height:1.0; margin-bottom:16px;
+  opacity:0; animation:fadeUp 0.7s ease 0.35s forwards;
+}
+.hero-name .accent { color:var(--blue); }
+.hero-subtitle { font-size:1rem; color:var(--gray); margin-bottom:28px; opacity:0; animation:fadeUp 0.7s ease 0.5s forwards; }
+.hero-desc { font-size:0.95rem; line-height:1.85; color:var(--gray); max-width:500px; margin-bottom:40px; opacity:0; animation:fadeUp 0.7s ease 0.65s forwards; }
+.hero-ctas { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:44px; opacity:0; animation:fadeUp 0.7s ease 0.8s forwards; }
+.btn-primary { padding:13px 28px; background:var(--blue); color:white; border:none; border-radius:6px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.86rem; cursor:pointer; text-decoration:none; transition:all 0.3s; display:inline-block; }
+.btn-primary:hover { background:var(--blue2); transform:translateY(-2px); box-shadow:0 8px 24px rgba(61,158,255,0.35); }
+.btn-outline { padding:13px 28px; background:transparent; color:var(--blue); border:2px solid var(--blue); border-radius:6px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.86rem; cursor:pointer; text-decoration:none; transition:all 0.3s; display:inline-block; }
+.btn-outline:hover { background:rgba(61,158,255,0.08); transform:translateY(-2px); }
+.hero-badges { display:flex; flex-wrap:wrap; gap:9px; opacity:0; animation:fadeUp 0.7s ease 0.95s forwards; }
+.badge { padding:6px 13px; background:rgba(12,21,40,0.8); border:1px solid var(--border); border-radius:100px; font-size:0.73rem; font-weight:500; color:var(--white); box-shadow:0 2px 8px rgba(0,0,0,0.2); transition:all 0.3s; cursor:default; }
+.badge:hover { border-color:var(--blue); color:var(--blue); transform:translateY(-2px); box-shadow:0 4px 16px rgba(61,158,255,0.2); }
+
+/* HERO RIGHT */
+.hero-right { opacity:0; animation:fadeIn 1s ease 1s forwards; display:flex; flex-direction:column; gap:16px; }
+.sim-card { background:rgba(12,21,40,0.95); border:1px solid var(--border); border-radius:16px; padding:22px; box-shadow:var(--shadow); }
+.sim-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.sim-title { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:0.82rem; color:var(--white); }
+.sim-live { display:flex; align-items:center; gap:5px; font-size:0.68rem; font-weight:600; color:var(--green); letter-spacing:1px; text-transform:uppercase; }
+.sim-dot { width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 1.5s infinite; }
+canvas#waveform { width:100%; height:110px; border-radius:8px; background:#070E1C; display:block; }
+.sim-footer { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+.sim-time { font-size:0.7rem; color:var(--gray2); font-family:monospace; }
+.volt-label { font-size:0.75rem; font-weight:600; color:var(--blue); font-family:monospace; background:rgba(61,158,255,0.08); padding:3px 10px; border-radius:100px; border:1px solid rgba(61,158,255,0.2); }
+
+.stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.stat-mini { background:rgba(12,21,40,0.95); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center; transition:all 0.3s; }
+.stat-mini:hover { border-color:var(--blue); transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+.stat-num { font-family:'Space Grotesk',sans-serif; font-size:1.6rem; font-weight:700; color:var(--blue); line-height:1; }
+.stat-label { font-size:0.68rem; color:var(--gray); margin-top:4px; }
+
+/* SECTIONS */
+section { position:relative; z-index:1; padding:90px 60px; }
+.section-eyebrow { font-size:0.7rem; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--blue); margin-bottom:12px; }
+.section-title { font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,3.5vw,2.8rem); font-weight:700; letter-spacing:-1px; line-height:1.1; margin-bottom:14px; }
+.section-sub { font-size:0.95rem; color:var(--gray); max-width:520px; line-height:1.75; margin-bottom:52px; }
+
+/* OPPORTUNITY BANNER */
+.opp-banner { background:linear-gradient(135deg, #060C1A 0%, #081220 50%, #060C1A 100%); border-top:1px solid rgba(61,158,255,0.18); border-bottom:1px solid rgba(61,158,255,0.18); padding:56px 60px; position:relative; z-index:1; }
+.opp-inner { display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; max-width:1100px; margin:0 auto; }
+.opp-eyebrow { font-size:0.7rem; letter-spacing:2.5px; text-transform:uppercase; color:var(--cyan); font-weight:600; margin-bottom:10px; }
+.opp-title { font-family:'Space Grotesk',sans-serif; font-size:clamp(1.6rem,3vw,2.3rem); font-weight:700; letter-spacing:-0.5px; margin-bottom:14px; color:white; }
+.opp-title span { color:var(--cyan); }
+.opp-desc { font-size:0.88rem; color:rgba(200,210,240,0.85); line-height:1.75; max-width:520px; margin-bottom:22px; }
+.opp-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.opp-tag { padding:5px 14px; background:rgba(61,158,255,0.1); border:1px solid rgba(61,158,255,0.25); border-radius:100px; font-size:0.73rem; color:rgba(200,220,255,0.9); font-weight:500; transition:all 0.2s; cursor:default; }
+.opp-tag:hover { background:rgba(61,158,255,0.2); border-color:var(--blue); color:white; transform:translateY(-2px); }
+.opp-contacts { display:flex; flex-direction:column; gap:10px; }
+.opp-btn { display:flex; align-items:center; gap:10px; padding:13px 24px; background:rgba(61,158,255,0.15); border:1px solid rgba(61,158,255,0.3); border-radius:8px; color:white; text-decoration:none; font-size:0.86rem; font-weight:500; transition:all 0.3s; white-space:nowrap; }
+.opp-btn:hover { background:rgba(61,158,255,0.25); border-color:var(--blue); transform:translateX(-3px); }
+.opp-btn.primary { background:var(--blue); border-color:var(--blue); }
+.opp-btn.primary:hover { background:var(--blue2); }
+
+/* ABOUT */
+.about-section { background:var(--bg2); }
+.about-grid { display:grid; grid-template-columns:3fr 2fr; gap:60px; align-items:start; }
+.about-text p { color:var(--gray); line-height:1.9; margin-bottom:18px; font-size:0.94rem; }
+.about-text p strong { color:var(--white); }
+.highlight-box { background:rgba(61,158,255,0.05); border:1px solid rgba(61,158,255,0.15); border-left:3px solid var(--blue); border-radius:0 8px 8px 0; padding:18px 22px; margin:22px 0; font-size:0.9rem; color:var(--white); line-height:1.75; font-style:italic; }
+.about-sidebar { display:flex; flex-direction:column; gap:12px; }
+.info-card { background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:18px 20px; transition:all 0.3s; }
+.info-card:hover { border-color:var(--blue); transform:translateX(4px); box-shadow:0 4px 20px rgba(61,158,255,0.12); }
+.info-label { font-size:0.67rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--blue); font-weight:600; margin-bottom:4px; }
+.info-val { font-size:0.88rem; color:var(--white); font-weight:500; }
+.info-sub { font-size:0.78rem; color:var(--gray); margin-top:2px; }
+
+/* EDUCATION */
+.edu-section { background:var(--bg); }
+.edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.edu-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:32px; transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); position:relative; overflow:hidden; }
+.edu-card::after { content:''; position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,var(--blue),var(--cyan)); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+.edu-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-hover); border-color:rgba(61,158,255,0.3); }
+.edu-card:hover::after { transform:scaleX(1); }
+.edu-icon { font-size:1.8rem; margin-bottom:14px; }
+.edu-degree { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:5px; }
+.edu-uni { color:var(--blue); font-size:0.82rem; font-weight:600; margin-bottom:3px; }
+.edu-date { color:var(--gray2); font-size:0.77rem; margin-bottom:16px; }
+.edu-desc { font-size:0.83rem; color:var(--gray); line-height:1.7; margin-bottom:16px; }
+.tag-row { display:flex; flex-wrap:wrap; gap:7px; }
+.tag { padding:3px 11px; background:rgba(61,158,255,0.07); border:1px solid rgba(61,158,255,0.18); border-radius:100px; font-size:0.7rem; color:var(--blue); transition:all 0.2s; }
+.tag:hover { background:rgba(61,158,255,0.15); }
+
+/* EXPERIENCE */
+.exp-section { background:var(--bg2); }
+.exp-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:36px 40px; transition:all 0.3s; }
+.exp-card:hover { box-shadow:var(--shadow-hover); border-color:rgba(61,158,255,0.3); transform:translateY(-4px); }
+.exp-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px; flex-wrap:wrap; gap:12px; }
+.exp-role { font-family:'Space Grotesk',sans-serif; font-size:1.15rem; font-weight:700; }
+.exp-company { color:var(--blue); font-size:0.88rem; font-weight:600; margin-top:4px; }
+.exp-date { padding:5px 14px; background:rgba(61,158,255,0.1); border:1px solid rgba(61,158,255,0.2); border-radius:100px; font-size:0.73rem; color:var(--blue); font-weight:600; white-space:nowrap; }
+.exp-list { list-style:none; }
+.exp-list li { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid rgba(61,158,255,0.06); font-size:0.86rem; color:var(--gray); line-height:1.6; }
+.exp-list li:last-child { border-bottom:none; }
+.exp-list li::before { content:'→'; color:var(--blue); font-weight:700; flex-shrink:0; margin-top:1px; }
+
+/* PROJECTS */
+.proj-section { background:var(--bg); }
+.proj-card { background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; margin-bottom:28px; transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); opacity:0; transform:translateY(40px); }
+.proj-card.visible { opacity:1; transform:translateY(0); }
+.proj-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-6px); border-color:rgba(61,158,255,0.3); }
+.proj-card.flip { direction:rtl; }
+.proj-card.flip > * { direction:ltr; }
+.proj-content { padding:44px; display:flex; flex-direction:column; justify-content:space-between; }
+.proj-num { font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--blue); font-weight:600; margin-bottom:12px; }
+.proj-title { font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; letter-spacing:-0.5px; margin-bottom:12px; line-height:1.2; }
+.proj-desc { font-size:0.86rem; color:var(--gray); line-height:1.75; margin-bottom:18px; }
+.finding { background:rgba(0,255,136,0.04); border:1px solid rgba(0,255,136,0.18); border-radius:9px; padding:14px 16px; margin-bottom:18px; }
+.finding-label { font-size:0.67rem; letter-spacing:2px; text-transform:uppercase; color:var(--green); font-weight:600; margin-bottom:5px; }
+.finding-text { font-size:0.83rem; color:var(--white); line-height:1.6; }
+.tool-row { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:22px; }
+.tool { padding:4px 11px; background:rgba(61,158,255,0.07); border:1px solid rgba(61,158,255,0.18); border-radius:4px; font-size:0.7rem; color:var(--blue); font-family:'Space Grotesk',sans-serif; font-weight:500; }
+.proj-link { display:inline-flex; align-items:center; gap:6px; color:var(--blue); text-decoration:none; font-size:0.84rem; font-weight:600; transition:all 0.2s; position:relative; padding-bottom:2px; }
+.proj-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:linear-gradient(90deg,var(--blue),var(--cyan)); transition:width 0.3s; }
+.proj-link:hover { gap:10px; }
+.proj-link:hover::after { width:100%; }
+.proj-visual { background:var(--bg2); display:flex; align-items:center; justify-content:center; overflow:hidden; min-height:340px; position:relative; }
+.proj-visual svg { width:100%; height:100%; padding:20px; transition:transform 0.4s; }
+.proj-card:hover .proj-visual svg { transform:scale(1.04); }
+.proj-visual-label { position:absolute; bottom:12px; left:16px; font-size:0.67rem; letter-spacing:1px; text-transform:uppercase; color:var(--gray2); }
+
+/* BACHELOR */
+.bach-card { background:var(--card); border:1px solid rgba(255,140,66,0.2); border-radius:18px; padding:44px; display:grid; grid-template-columns:1fr 1.4fr; gap:40px; align-items:center; transition:all 0.4s; opacity:0; transform:translateY(40px); }
+.bach-card.visible { opacity:1; transform:translateY(0); }
+.bach-card:hover { box-shadow:0 20px 60px rgba(255,140,66,0.12), 0 0 0 1px rgba(255,140,66,0.2); transform:translateY(-5px); }
+.bach-left { background:linear-gradient(135deg, rgba(255,140,66,0.06), rgba(255,60,0,0.04)); border:1px solid rgba(255,140,66,0.15); border-radius:14px; padding:28px; text-align:center; }
+.bach-icon { font-size:3.5rem; margin-bottom:14px; }
+.bach-tags { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+.bach-tag { padding:4px 12px; background:rgba(255,140,66,0.08); border:1px solid rgba(255,140,66,0.2); border-radius:100px; font-size:0.7rem; color:var(--orange); font-weight:500; }
+.bach-list { list-style:none; margin-bottom:20px; }
+.bach-list li { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid rgba(255,140,66,0.06); font-size:0.85rem; color:var(--gray); line-height:1.6; }
+.bach-list li:last-child { border-bottom:none; }
+.bach-list li::before { content:'→'; color:var(--orange); font-weight:700; flex-shrink:0; }
+
+/* SKILLS */
+.skill-section { background:var(--bg2); }
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.skill-card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:26px; transition:all 0.3s; opacity:0; transform:translateY(30px); cursor:default; }
+.skill-card.visible { opacity:1; transform:translateY(0); }
+.skill-card:hover { border-color:var(--blue); transform:translateY(-5px); box-shadow:var(--shadow-hover); }
+.sk-icon { font-size:1.7rem; margin-bottom:13px; }
+.sk-title { font-family:'Space Grotesk',sans-serif; font-size:0.92rem; font-weight:600; margin-bottom:16px; }
+.sk-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:9px; }
+.sk-name { font-size:0.78rem; color:var(--gray); }
+.sk-bar { width:88px; height:4px; background:rgba(61,158,255,0.1); border-radius:2px; overflow:hidden; }
+.sk-fill { height:100%; background:linear-gradient(90deg,var(--blue),var(--cyan)); border-radius:2px; width:0; transition:width 1.2s cubic-bezier(0.4,0,0.2,1) 0.3s; }
+.skill-card.visible .sk-fill { width:var(--w); }
+
+/* TOOLTIP */
+[data-tip] { position:relative; cursor:default; }
+[data-tip]::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 10px); left:50%; transform:translateX(-50%) scale(0.85); background:rgba(12,21,40,0.98); border:1px solid var(--border); color:var(--white); font-size:0.73rem; line-height:1.5; padding:8px 14px; border-radius:8px; white-space:nowrap; pointer-events:none; opacity:0; transition:all 0.25s cubic-bezier(0.175,0.885,0.32,1.275); z-index:999; font-family:'Inter',sans-serif; box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+[data-tip]:hover::after { opacity:1; transform:translateX(-50%) scale(1); }
+
+/* WHY ME */
+.why-section { background:var(--bg); }
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.why-card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:30px; transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); opacity:0; transform:translateY(40px) scale(0.97); }
+.why-card.visible { opacity:1; transform:translateY(0) scale(1); }
+.why-card:hover { transform:translateY(-8px) scale(1.02); box-shadow:var(--shadow-hover); border-color:rgba(61,158,255,0.3); }
+.why-icon { font-size:2rem; margin-bottom:14px; }
+.why-title { font-family:'Space Grotesk',sans-serif; font-size:0.97rem; font-weight:700; margin-bottom:10px; }
+.why-text { font-size:0.83rem; color:var(--gray); line-height:1.75; }
+
+/* DIVIDER */
+.divider { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:0 60px; }
+
+/* FOOTER */
+footer { background:var(--bg2); border-top:1px solid var(--border); padding:36px 60px; text-align:center; color:var(--gray2); font-size:0.78rem; position:relative; z-index:1; }
+footer a { color:var(--blue); text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0}to{opacity:1} }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.6} }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  section{padding:64px 24px;}
+  .hero{padding:110px 24px 60px;grid-template-columns:1fr;}
+  .opp-banner{padding:44px 24px;}
+  .opp-inner{grid-template-columns:1fr;}
+  .about-grid,.edu-grid,.proj-card,.bach-card,.skills-grid,.why-grid{grid-template-columns:1fr;}
+  .proj-card.flip{direction:ltr;}
+  .proj-visual{min-height:220px;}
+  .divider{margin:0 24px;}
+  footer{padding:28px 24px;}
+  .hero-right{display:none;}
+  .lang-bar{top:68px;}
+}
+
+  /* Email highlight animation */
+  @keyframes emailHighlight {
+    0% { background:rgba(61,158,255,0.15); border-color:var(--blue); transform:scale(1); }
+    30% { background:rgba(61,158,255,0.35); border-color:var(--cyan); transform:scale(1.04); box-shadow:0 0 30px rgba(61,158,255,0.5); }
+    60% { background:rgba(61,158,255,0.25); border-color:var(--blue); transform:scale(1.02); }
+    100% { background:rgba(61,158,255,0.15); border-color:var(--blue); transform:scale(1); }
+  }
+  .email-highlight {
+    animation: emailHighlight 1.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">PK <span>|</span> <span class="de">Netz & PV Ingenieur</span><span class="en">Grid & PV Engineer</span></div>
+  <ul class="nav-links">
+    <li><a href="#about"><span class="de">Über mich</span><span class="en">About</span></a></li>
+    <li><a href="#education"><span class="de">Ausbildung</span><span class="en">Education</span></a></li>
+    <li><a href="#experience"><span class="de">Erfahrung</span><span class="en">Experience</span></a></li>
+    <li><a href="#projects"><span class="de">Projekte</span><span class="en">Projects</span></a></li>
+    <li><a href="#skills"><span class="de">Fähigkeiten</span><span class="en">Skills</span></a></li>
+    <li><a href="#whyme"><span class="de">Warum ich</span><span class="en">Why Me</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta" onclick="highlightEmail(event)"><span class="de">Kontakt</span><span class="en">Contact Me</span></a>
+  </div>
+</nav>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-bar">
+  <button class="lang-pill active" id="btnDe" onclick="setLang('de')">🇩🇪 Deutsch</button>
+  <button class="lang-pill" id="btnEn" onclick="setLang('en')">🇬🇧 English</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="de">Verfügbar für Werkstudent & Praktikant Stellen</span>
+      <span class="en">Available for Werkstudent & Praktikant roles</span>
+    </div>
+    <h1 class="hero-name">Pavan Kalyan<br><span class="accent">Srinivasa Reddy</span></h1>
+    <p class="hero-subtitle">M.Sc. Power Engineering · BTU Cottbus-Senftenberg</p>
+    <p class="hero-desc">
+      <span class="de-block">Ich simuliere, wie das deutsche Stromnetz die Energiewende bewältigt. EV-Laden, Photovoltaik, BESS-Speicher und Netzintegration. Zwei echte Ingenieurstudien von Grund auf selbst aufgebaut mit denselben Tools, die deutsche Netzbetreiber und PV-Planer täglich einsetzen.</span>
+      <span class="en-block">I simulate how Germany's power grid handles the Energiewende. EV charging, solar PV, BESS storage and grid integration. Two real engineering studies built from scratch using the same tools German DSOs and PV planners use daily.</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary"><span class="de">Projekte ansehen</span><span class="en">View My Projects</span></a>
+      <a href="#whyme" class="btn-outline"><span class="de">Warum ich?</span><span class="en">Why Hire Me</span></a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">⚡ <span class="de">Netzintegration</span><span class="en">Grid Integration</span></span>
+      <span class="badge">☀️ <span class="de">PV-Planung</span><span class="en">PV System Design</span></span>
+      <span class="badge">🔋 BESS</span>
+      <span class="badge">📊 EMS</span>
+      <span class="badge">🐍 Python</span>
+      <span class="badge">🇩🇪 Deutsch B2-C1</span>
+      <span class="badge">🇬🇧 Englisch C1</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="sim-card">
+      <div class="sim-header">
+        <div class="sim-title"><span class="de">Live Spannungssimulation · Deutsches NS-Netz</span><span class="en">Live Voltage Simulation · German LV Feeder</span></div>
+        <div class="sim-live"><div class="sim-dot"></div>Live</div>
+      </div>
+      <canvas id="waveform" width="480" height="110"></canvas>
+      <div class="sim-footer">
+        <span class="sim-time">00:00</span>
+        <span class="volt-label" id="voltLabel">V = 1.0000 pu</span>
+        <span class="sim-time">23:00</span>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-mini" data-tip="pandapower + OpenDSS"><div class="stat-num">2</div><div class="stat-label"><span class="de">Netzstudien</span><span class="en">Grid Studies</span></div></div>
+      <div class="stat-mini" data-tip="OpenDSS Zeitreihensimulation"><div class="stat-num">24h</div><div class="stat-label"><span class="de">Zeitreihe</span><span class="en">Time-Series</span></div></div>
+      <div class="stat-mini"><div class="stat-num" style="font-size:1rem;padding-top:4px">B2-C1</div><div class="stat-label">Deutsch</div><div class="stat-label" style="margin-top:2px;color:var(--blue)">C1 Englisch</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY BANNER -->
+<div class="opp-banner" id="contact">
+  <div class="opp-inner">
+    <div>
+      <div class="opp-eyebrow"><span class="de">Offen für Stellen in ganz Deutschland</span><span class="en">Open to Opportunities Across Germany</span></div>
+      <h2 class="opp-title">
+        <span class="de">Suche eine <span>Werkstudenten</span> oder <span>Praktikanten</span> Stelle</span>
+        <span class="en">Looking for <span>Werkstudent</span> or <span>Praktikant</span> roles</span>
+      </h2>
+      <p class="opp-desc">
+        <span class="de">Ab sofort verfügbar · 15 bis 20 Stunden pro Woche im Semester · Vollzeit in der vorlesungsfreien Zeit · Remote und Präsenz in ganz Deutschland möglich</span>
+        <span class="en">Available immediately · 15 to 20 hours per week during semester · Full-time during semester break · Open to remote and on-site roles across Germany</span>
+      </p>
+      <div class="opp-tags">
+        <span class="opp-tag"><span class="de">Netzintegration</span><span class="en">Grid Integration</span></span>
+        <span class="opp-tag"><span class="de">Netzplanung</span><span class="en">Grid Planning</span></span>
+        <span class="opp-tag"><span class="de">PV-Systemplanung</span><span class="en">PV System Design</span></span>
+        <span class="opp-tag">PVsyst & PV SOL</span>
+        <span class="opp-tag"><span class="de">Energiemanagementsysteme</span><span class="en">Energy Management Systems</span></span>
+        <span class="opp-tag"><span class="de">BESS-Planung</span><span class="en">BESS Planning</span></span>
+        <span class="opp-tag"><span class="de">Netzbetreiber</span><span class="en">DSO and TSO</span></span>
+        <span class="opp-tag"><span class="de">Erneuerbare Energien</span><span class="en">Renewable Energy</span></span>
+      </div>
+    </div>
+    <div class="opp-contacts">
+      <a href="mailto:pavankalyan36247@gmail.com" class="opp-btn primary" id="emailBtn">✉ pavankalyan36247@gmail.com</a>
+      <a href="tel:+4915565714286" class="opp-btn">📞 +49 155 657 14286</a>
+      <a href="https://www.linkedin.com/in/pavan-kalyan-srinivasa-reddy-110127263/" target="_blank" class="opp-btn">in LinkedIn</a>
+      <a href="https://github.com/PavanKalyanSS" target="_blank" class="opp-btn">⌥ GitHub</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="section-eyebrow"><span class="de">Über mich</span><span class="en">About Me</span></div>
+  <h2 class="section-title"><span class="de">Ingenieurwesen trifft<br>die Energiewende</span><span class="en">Engineering meets<br>the Energiewende</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="de-block">Ich studiere <strong>Power Engineering und Erneuerbare Energien</strong> an der BTU Cottbus-Senftenberg im zweiten Fachsemester. Meine Schwerpunkte sind PV-Systemplanung, Netzintegration erneuerbarer Energien, Energiemanagementsysteme und Batteriespeicher.</p>
+      <p class="en-block">I study <strong>Power Engineering and Renewable Energy</strong> at BTU Cottbus-Senftenberg, currently in my second semester. My focus areas are PV system design, grid integration of renewables, energy management systems and battery storage.</p>
+
+      <p class="de-block">Vor meinem Masterstudium habe ich zwei Jahre als <strong>Design Engineer und Projektmanager bei ACCUTECH LASER</strong> in Bangalore gearbeitet und 15 Kundenprojekte eigenverantwortlich von der ersten Anfrage bis zur Übergabe geleitet.</p>
+      <p class="en-block">Before my Master's degree, I spent two years as a <strong>Design Engineer and Project Manager at ACCUTECH LASER</strong> in Bangalore, leading 15 client projects end-to-end from first contact to delivery.</p>
+
+      <div class="highlight-box">
+        <span class="de-block">Was mich antreibt: Kann das deutsche Stromnetz Millionen neue EV-Ladepunkte, Solaranlagen und Wärmepumpen gleichzeitig verkraften? Jemand muss das berechnen. Ich möchte dieser Ingenieur sein.</span>
+        <span class="en-block">What drives me: Can Germany's existing grid handle millions of new EV chargers, solar panels and heat pumps simultaneously? Someone has to calculate whether that works. I want to be that engineer.</span>
+      </div>
+
+      <p class="de-block">Ich habe mir <strong>pandapower und OpenDSS</strong> vollständig außerhalb des Studiums selbst beigebracht, zwei vollständige Netzstudien von Grund auf entwickelt und alles offen auf GitHub veröffentlicht. Mein Deutsch ist auf <strong>C1-Niveau</strong> (Goethe-Zertifikat B2), mein Englisch ebenfalls C1.</p>
+      <p class="en-block">I taught myself <strong>pandapower and OpenDSS</strong> entirely outside coursework, built two complete grid studies from scratch, and published everything openly on GitHub. My German is <strong>B2-C1 level</strong> (Goethe-Zertifikat B2) and my English is also C1.</p>
+    </div>
+    <div class="about-sidebar">
+      <div class="info-card"><div class="info-label"><span class="de">Universität</span><span class="en">University</span></div><div class="info-val">BTU Cottbus-Senftenberg</div><div class="info-sub">M.Sc. Power Engineering · <span class="de">Fachsemester</span><span class="en">Semester</span> 2</div></div>
+      <div class="info-card"><div class="info-label"><span class="de">Standort</span><span class="en">Location</span></div><div class="info-val">Cottbus, Deutschland</div><div class="info-sub"><span class="de">Ursprünglich aus Bangalore, Indien</span><span class="en">Originally from Bangalore, India</span></div></div>
+      <div class="info-card"><div class="info-label"><span class="de">Verfügbarkeit</span><span class="en">Availability</span></div><div class="info-val"><span class="de">Ab sofort · 15 bis 20h/Woche</span><span class="en">Immediately · 15 to 20h per week</span></div><div class="info-sub"><span class="de">Vollzeit in der Semesterpause</span><span class="en">Full-time during semester break</span></div></div>
+      <div class="info-card"><div class="info-label"><span class="de">Sprachen</span><span class="en">Languages</span></div><div class="info-val">Deutsch B2-C1 · Englisch C1</div><div class="info-sub">Goethe-Zertifikat B2 · 22.08.2025 · Telugu <span class="de">Muttersprache</span><span class="en">native</span></div></div>
+      <div class="info-card"><div class="info-label"><span class="de">Berufserfahrung</span><span class="en">Experience</span></div><div class="info-val"><span class="de">2 Jahre Ingenieurpraxis</span><span class="en">2 years professional engineering</span></div><div class="info-sub">ACCUTECH LASER, Bangalore</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education" class="edu-section">
+  <div class="section-eyebrow"><span class="de">Ausbildung</span><span class="en">Education</span></div>
+  <h2 class="section-title"><span class="de">Zwei Abschlüsse,<br>eine klare Richtung</span><span class="en">Two degrees,<br>one clear direction</span></h2>
+  <p class="section-sub"><span class="de">Von den Grundlagen des Maschinenbaus in Indien bis hin zu spezialisierter Energietechnik in Deutschland.</span><span class="en">From mechanical engineering fundamentals in India to specialized power systems and renewable energy in Germany.</span></p>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">M.Sc. Power Engineering & <span class="de">Erneuerbare Energien</span><span class="en">Renewable Energy</span></div>
+      <div class="edu-uni">BTU Cottbus-Senftenberg, <span class="de">Deutschland</span><span class="en">Germany</span></div>
+      <div class="edu-date">Okt 2025 <span class="de">bis heute</span><span class="en">to present</span> · <span class="de">Fachsemester</span><span class="en">Semester</span> 2</div>
+      <div class="edu-desc"><span class="de">Spezialisierung auf moderne Energiesysteme: PV-Systemplanung, Netzberechnung, BESS, Smart Grid und Netzintegration erneuerbarer Energien.</span><span class="en">Specializing in modern energy systems: PV system design, grid calculation, BESS, smart grid and renewable energy integration.</span></div>
+      <div class="tag-row">
+        <span class="tag"><span class="de">Photovoltaik</span><span class="en">Solar PV</span></span>
+        <span class="tag"><span class="de">Netzintegration</span><span class="en">Grid Integration</span></span>
+        <span class="tag">BESS</span>
+        <span class="tag"><span class="de">Netzberechnung</span><span class="en">Grid Calculation</span></span>
+        <span class="tag">Smart Grid</span>
+        <span class="tag">EMS</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏛️</div>
+      <div class="edu-degree">B.E. <span class="de">Maschinenbau</span><span class="en">Mechanical Engineering</span></div>
+      <div class="edu-uni">Dr. Ambedkar Institute of Technology, Bangalore</div>
+      <div class="edu-date">Sep 2020 <span class="de">bis</span><span class="en">to</span> Jul 2023 · <span class="de">Note: 2,01 von 4,0</span><span class="en">Grade: 2.01 of 4.0</span></div>
+      <div class="edu-desc"><span class="de">Starke Grundlage in Ingenieurwissenschaften, Thermodynamik und CAD/CAM. Abschlussprojekt: Solaranlage mit EV-Ladung und BESS.</span><span class="en">Strong foundation in engineering fundamentals, thermodynamics and CAD/CAM. Final project: solar installation with EV charging and BESS.</span></div>
+      <div class="tag-row">
+        <span class="tag"><span class="de">Thermodynamik</span><span class="en">Thermodynamics</span></span>
+        <span class="tag">CAD/CAM</span>
+        <span class="tag"><span class="de">Elektrotechnik</span><span class="en">Electrotechnics</span></span>
+        <span class="tag"><span class="de">Projektmanagement</span><span class="en">Project Management</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="section-eyebrow"><span class="de">Berufserfahrung</span><span class="en">Professional Experience</span></div>
+  <h2 class="section-title"><span class="de">Zwei Jahre echte<br>Ingenieurprojekte</span><span class="en">Two years delivering<br>real engineering projects</span></h2>
+  <p class="section-sub"><span class="de">Vor meinem Masterstudium habe ich den vollständigen Projektlebenszyklus von 15 Kundenprojekten eigenverantwortlich gemanagt.</span><span class="en">Before my Master's degree, I managed the full lifecycle of 15 client projects independently in a technical engineering environment.</span></p>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role"><span class="de">Design Engineer & Projektmanager</span><span class="en">Design Engineer & Project Manager</span></div>
+        <div class="exp-company">ACCUTECH LASER Private Limited · Bangalore, Indien</div>
+      </div>
+      <span class="exp-date">Aug 2023 <span class="de">bis</span><span class="en">to</span> Aug 2025</span>
+    </div>
+    <ul class="exp-list">
+      <li><span class="de-block">15 Kundenprojekte mit 100% Kundenzufriedenheit eigenverantwortlich von der Anfrage bis zur Lieferung geleitet.</span><span class="en-block">Led 15 customer projects end-to-end with 100% client satisfaction rate, from initial consultation through design and final delivery.</span></li>
+      <li><span class="de-block">CAD-Konstruktion von Lasersystemen mit Siemens NX, CATIA und SolidWorks; strukturierte technische Dokumentation und Kostenanalysen.</span><span class="en-block">CAD construction of laser systems using Siemens NX, CATIA and SolidWorks; structured technical documentation and detailed cost analyses.</span></li>
+      <li><span class="de-block">Sales Funnel vom Erstkontakt bis zur Conversion gemanagt; externe Kunden und interne Produktion gleichzeitig koordiniert.</span><span class="en-block">Managed the full sales funnel from first contact to contract conversion; coordinated external clients and internal production simultaneously.</span></li>
+      <li><span class="de-block">Marktrecherche und Wettbewerbsanalysen zur Unterstützung strategischer Entscheidungen bei Produktentwicklung und Preisgestaltung.</span><span class="en-block">Conducted market research and competitive analyses to support strategic decisions on new product development and pricing.</span></li>
+      <li><span class="de-block">Qualitätsmanagement während der gesamten Fertigung: Abweichungen frühzeitig erkannt und vor der Lieferung behoben.</span><span class="en-block">Ensured quality management throughout production: identified deviations early and resolved them before delivery.</span></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="proj-section">
+  <div class="section-eyebrow"><span class="de">Projekte</span><span class="en">Projects</span></div>
+  <h2 class="section-title"><span class="de">Echte Netzstudien.<br>Echte deutsche Daten.</span><span class="en">Real grid studies.<br>Real German data.</span></h2>
+  <p class="section-sub"><span class="de">Alle drei Projekte eigenständig mit Open-Source-Tools entwickelt. Die Methodik entspricht dem, was deutsche Netzbetreiber und PV-Planer professionell einsetzen.</span><span class="en">All three projects built independently using open-source tools. The methodology mirrors what German DSOs and PV planners do professionally.</span></p>
+
+  <!-- OpenDSS -->
+  <div class="proj-card" data-animate>
+    <div class="proj-content">
+      <div>
+        <div class="proj-num">Projekt 01 · OpenDSS · <span class="de">Zeitreihensimulation</span><span class="en">Time-Series Simulation</span></div>
+        <h3 class="proj-title"><span class="de">24-Stunden Netzbeanspruchungsanalyse eines deutschen NS-Netzes</span><span class="en">24-Hour Grid Stress Analysis of a German LV Feeder</span></h3>
+        <p class="proj-desc"><span class="de-block">Ein vollständiges deutsches 400V-Niederspannungsnetz von Grund auf in OpenDSS modelliert: 250 kVA Trafo, NAYY 4x150mm² Erdkabel, 8 Häuser entlang einer 400m Straße. Realistische 24-Stunden-Profile für Haushaltslasten, EV-Laden und Photovoltaik erstellt. Für jede Stunde des Tages einen Lastfluss berechnet.</span><span class="en-block">Built a complete German 400V LV feeder from scratch in OpenDSS: 250 kVA transformer, NAYY 4x150mm² underground cables, 8 houses along a 400m street. Created realistic 24-hour profiles for household loads, EV charging and solar PV. Ran a power flow for every hour of the day.</span></p>
+        <div class="finding">
+          <div class="finding-label"><span class="de">Ergebnis</span><span class="en">Key Finding</span></div>
+          <div class="finding-text"><span class="de-block">Mittags exportiert das Netz Strom zurück zum Trafo (Nettolast negativ). Kritisches Zeitfenster: 18:00 bis 19:00 Uhr bei gleichzeitigem EV-Laden und Haushaltsspitze. Grenzwert: 50 kW EV-Ladeleistung pro Haushalt.</span><span class="en-block">Solar exports power back at noon (net load goes negative). Critical stress window is 18:00 to 19:00 when EVs and households peak with no solar left. Violation threshold: 50 kW EV charger per house.</span></div>
+        </div>
+        <div class="tool-row">
+          <span class="tool">OpenDSS</span><span class="tool">opendssdirect.py</span><span class="tool">Python</span><span class="tool">matplotlib</span><span class="tool">Jupyter</span>
+        </div>
+      </div>
+      <a href="https://github.com/PavanKalyanSS/opendss-grid-stress-study" target="_blank" class="proj-link">GitHub →</a>
+    </div>
+    <div class="proj-visual">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#070E1C"/>
+        <line x1="45" y1="25" x2="45" y2="260" stroke="rgba(61,158,255,0.12)" stroke-width="1"/>
+        <line x1="45" y1="260" x2="390" y2="260" stroke="rgba(61,158,255,0.12)" stroke-width="1"/>
+        <line x1="45" y1="180" x2="390" y2="180" stroke="rgba(61,158,255,0.08)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="45" y1="140" x2="390" y2="140" stroke="rgba(220,50,50,0.5)" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="22" y="144" fill="rgba(220,50,50,0.8)" font-size="8" font-family="monospace" font-weight="bold">0.95</text>
+        <text x="22" y="184" fill="rgba(61,158,255,0.7)" font-size="8" font-family="monospace">1.00</text>
+        <rect x="148" y="25" width="95" height="235" fill="rgba(255,180,0,0.04)"/>
+        <rect x="243" y="25" width="60" height="235" fill="rgba(220,50,50,0.05)"/>
+        <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(61,158,255,0.25)"/><stop offset="100%" stop-color="rgba(61,158,255,0)"/></linearGradient></defs>
+        <polygon points="45,260 45,185 70,186 95,186 120,187 145,188 170,183 195,173 220,171 245,174 270,184 295,205 320,218 345,210 370,198 390,194 390,260" fill="url(#vg)"/>
+        <polyline points="45,185 70,186 95,186 120,187 145,188 170,183 195,173 220,171 245,174 270,184 295,205 320,218 345,210 370,198 390,194" fill="none" stroke="#3D9EFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="220" cy="171" r="4" fill="#00D4FF" opacity="0.9"/>
+        <text x="190" y="163" fill="rgba(0,212,255,0.8)" font-size="7" font-family="monospace">☀ Peak</text>
+        <circle cx="295" cy="205" r="4" fill="rgba(220,50,50,0.9)"/>
+        <text x="298" y="202" fill="rgba(220,50,50,0.9)" font-size="7" font-family="monospace">⚡ EV</text>
+        <text x="45" y="276" fill="rgba(107,122,153,0.6)" font-size="7" font-family="monospace">0h</text>
+        <text x="98" y="276" fill="rgba(107,122,153,0.6)" font-size="7" font-family="monospace">6h</text>
+        <text x="155" y="276" fill="rgba(255,180,0,0.7)" font-size="7" font-family="monospace">12h</text>
+        <text x="245" y="276" fill="rgba(220,50,50,0.7)" font-size="7" font-family="monospace">18h</text>
+        <text x="370" y="276" fill="rgba(107,122,153,0.6)" font-size="7" font-family="monospace">24h</text>
+        <text x="45" y="18" fill="rgba(61,158,255,0.8)" font-size="8" font-family="monospace" font-weight="bold">Bus8 Spannung · 24 Stunden</text>
+      </svg>
+      <div class="proj-visual-label">OpenDSS · QSTS</div>
+    </div>
+  </div>
+
+  <!-- pandapower -->
+  <div class="proj-card flip" data-animate style="transition-delay:0.15s">
+    <div class="proj-visual">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="#070E1C"/>
+        <text x="30" y="22" fill="rgba(61,158,255,0.8)" font-size="8" font-family="monospace" font-weight="bold">Hosting Capacity · EV Spannungsabfall</text>
+        <rect x="35" y="45" width="38" height="175" fill="rgba(61,158,255,0.7)" rx="3"/>
+        <rect x="85" y="65" width="38" height="155" fill="rgba(61,158,255,0.7)" rx="3"/>
+        <rect x="135" y="92" width="38" height="128" fill="rgba(61,158,255,0.7)" rx="3"/>
+        <rect x="185" y="132" width="38" height="88" fill="rgba(0,255,136,0.5)" rx="3"/>
+        <rect x="235" y="182" width="38" height="38" fill="rgba(220,50,50,0.8)" rx="3"/>
+        <rect x="285" y="202" width="38" height="18" fill="rgba(220,50,50,0.8)" rx="3"/>
+        <line x1="25" y1="175" x2="340" y2="175" stroke="rgba(220,50,50,0.6)" stroke-width="1.5" stroke-dasharray="6,3"/>
+        <text x="342" y="179" fill="rgba(220,50,50,0.8)" font-size="7" font-family="monospace">0.95</text>
+        <text x="40" y="40" fill="white" font-size="7" font-family="monospace">1.019</text>
+        <text x="90" y="60" fill="white" font-size="7" font-family="monospace">0.996</text>
+        <text x="140" y="87" fill="white" font-size="7" font-family="monospace">0.971</text>
+        <text x="190" y="127" fill="rgba(0,255,136,1)" font-size="7" font-family="monospace">0.951</text>
+        <text x="235" y="177" fill="rgba(220,50,50,1)" font-size="7" font-family="monospace" font-weight="bold">0.924</text>
+        <text x="282" y="197" fill="rgba(220,50,50,1)" font-size="7" font-family="monospace" font-weight="bold">0.894</text>
+        <text x="42" y="235" fill="rgba(107,122,153,0.7)" font-size="7" font-family="monospace">11kW</text>
+        <text x="92" y="235" fill="rgba(107,122,153,0.7)" font-size="7" font-family="monospace">15kW</text>
+        <text x="142" y="235" fill="rgba(107,122,153,0.7)" font-size="7" font-family="monospace">22kW</text>
+        <text x="192" y="235" fill="rgba(107,122,153,0.7)" font-size="7" font-family="monospace">30kW</text>
+        <text x="238" y="235" fill="rgba(220,50,50,0.9)" font-size="7" font-family="monospace" font-weight="bold">40kW</text>
+        <text x="288" y="235" fill="rgba(220,50,50,0.9)" font-size="7" font-family="monospace" font-weight="bold">50kW</text>
+        <line x1="25" y1="220" x2="340" y2="220" stroke="rgba(61,158,255,0.12)" stroke-width="1"/>
+        <text x="100" y="255" fill="rgba(107,122,153,0.5)" font-size="7" font-family="monospace">EV Ladeleistung pro Haushalt</text>
+        <rect x="25" y="265" width="10" height="7" fill="rgba(61,158,255,0.7)" rx="1"/>
+        <text x="38" y="272" fill="rgba(107,122,153,0.7)" font-size="7" font-family="monospace">OK</text>
+        <rect x="70" y="265" width="10" height="7" fill="rgba(220,50,50,0.7)" rx="1"/>
+        <text x="83" y="272" fill="rgba(107,122,153,0.7)" font-size="7" font-family="monospace">Verletzung</text>
+      </svg>
+      <div class="proj-visual-label">pandapower · SimBench · Fraunhofer IEE</div>
+    </div>
+    <div class="proj-content">
+      <div>
+        <div class="proj-num">Projekt 02 · pandapower · <span class="de">Statische Analyse</span><span class="en">Static Analysis</span></div>
+        <h3 class="proj-title"><span class="de">Hosting Capacity Analyse eines deutschen NS-Netzes</span><span class="en">Hosting Capacity Analysis of a German LV Grid</span></h3>
+        <p class="proj-desc"><span class="de-block">Reales deutsches Niederspannungs-Benchmark-Netz aus SimBench (Fraunhofer IEE / Universität Kassel) geladen: 15 Busse, 13 Haushalte, 1 Trafo. EV- und PV-Größen systematisch erhöht, um Spannungsverletzungsschwellen zu ermitteln.</span><span class="en-block">Loaded a real German rural LV benchmark grid from SimBench (Fraunhofer IEE / University of Kassel): 15 buses, 13 households, 1 transformer. Systematically increased EV and PV sizes to find exact voltage violation thresholds.</span></p>
+        <div class="finding">
+          <div class="finding-label"><span class="de">Ergebnis</span><span class="en">Key Finding</span></div>
+          <div class="finding-text"><span class="de-block">PV-Anlagen erzeugen früher Überspannungen (ab 20 kW) als EV-Laden Unterspannungen (ab 40 kW). PV ist die größere Bedrohung für dieses Netz, da die Ausgangsspannung bereits nahe der Obergrenze von 1,05 pu liegt.</span><span class="en-block">Solar PV hits overvoltage violations at 20 kW per house earlier than EV charging reaches undervoltage at 40 kW. PV is the bigger threat for this rural grid because the starting voltage is already close to the upper limit of 1.05 pu.</span></div>
+        </div>
+        <div class="tool-row">
+          <span class="tool">pandapower</span><span class="tool">SimBench</span><span class="tool">Python</span><span class="tool">matplotlib</span><span class="tool">pandas</span>
+        </div>
+      </div>
+      <a href="https://github.com/PavanKalyanSS/grid-integration-study" target="_blank" class="proj-link">GitHub →</a>
+    </div>
+  </div>
+
+  <!-- Bachelor -->
+  <div class="bach-card" data-animate style="transition-delay:0.3s">
+    <div class="bach-left">
+      <div class="bach-icon">☀️🔋🚗</div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px;"><span class="de">Solar-Parkplatz mit EV-Laden und Batteriespeicher</span><span class="en">Solar Parking Lot with EV Charging and Battery Storage</span></h3>
+      <p style="font-size:0.78rem;color:var(--gray);margin-bottom:18px;line-height:1.6;"><span class="de">Bachelorprojekt · 2022 bis 2023</span><span class="en">Bachelor Final Project · 2022 to 2023</span></p>
+      <div class="bach-tags">
+        <span class="bach-tag">Solar PV</span><span class="bach-tag">BESS</span><span class="bach-tag">EV</span><span class="bach-tag">Python</span><span class="bach-tag">Plotly</span>
+      </div>
+    </div>
+    <div>
+      <div class="proj-num">Projekt 03 · <span class="de">Bachelorprojekt</span><span class="en">Bachelor Project</span> · 2022 to 2023</div>
+      <h3 class="proj-title" style="font-size:1.2rem;"><span class="de">Solar-Parkplatz mit EV-Ladung und BESS-Speicher</span><span class="en">Solar Parking Lot with EV Charging and BESS</span></h3>
+      <p class="proj-desc"><span class="de-block">Planung und Analyse einer Solaranlage auf einem Hochschulparkplatz zur Versorgung kostenloser EV-Ladestationen für Mitarbeiter, mit integriertem Batteriespeicher (BESS) zur Ausgleichung von Lastschwankungen.</span><span class="en-block">Designed and analyzed a rooftop solar installation on a university parking lot to power free EV charging stations for staff, with integrated BESS to manage load fluctuations and store excess generation.</span></p>
+      <ul class="bach-list">
+        <li><span class="de-block">Energiedatenanalyse mit Python: Erzeugungsprofile, Lastgänge und Ladezyklen visualisiert mit Matplotlib und Plotly.</span><span class="en-block">Energy data analysis with Python: generation profiles, load curves and charging cycles visualized with Matplotlib and Plotly.</span></li>
+        <li><span class="de-block">BESS-Auslegung und Einsatzstrategie zur Pufferung solarer Überproduktion und EV-Nachfragespitzen am Abend.</span><span class="en-block">BESS sizing and dispatch strategy to buffer solar overproduction and evening EV demand peaks.</span></li>
+        <li><span class="de-block">Wirtschaftlichkeitsanalyse: Investitionskosten, Fördermittelrecherche und ROI-Berechnung für die Hochschule.</span><span class="en-block">Economic analysis: investment costs, subsidy research and ROI calculation for the university.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="skill-section">
+  <div class="section-eyebrow"><span class="de">Fähigkeiten</span><span class="en">Skills</span></div>
+  <h2 class="section-title"><span class="de">Werkzeuge aus echten<br>Projekten</span><span class="en">Tools from real<br>projects</span></h2>
+  <p class="section-sub"><span class="de">Nicht nur im Lebenslauf aufgelistet. Jedes Werkzeug wurde in einem echten Projekt oder Studium angewendet.</span><span class="en">Not just listed on a CV. Every tool below has been applied in a real study or project.</span></p>
+  <div class="skills-grid">
+    <div class="skill-card" data-animate>
+      <div class="sk-icon" data-tip="pandapower + OpenDSS in beiden Projekten eingesetzt">⚡</div>
+      <div class="sk-title"><span class="de">Netzsimulation</span><span class="en">Power System Simulation</span></div>
+      <div class="sk-row"><span class="sk-name">pandapower</span><div class="sk-bar"><div class="sk-fill" style="--w:92%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">OpenDSS</span><div class="sk-bar"><div class="sk-fill" style="--w:83%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">SimBench</span><div class="sk-bar"><div class="sk-fill" style="--w:86%"></div></div></div>
+      <div class="sk-row"><span class="sk-name"><span class="de">Lastflussberechnung</span><span class="en">Load Flow</span></span><div class="sk-bar"><div class="sk-fill" style="--w:88%"></div></div></div>
+    </div>
+    <div class="skill-card" data-animate style="transition-delay:0.08s">
+      <div class="sk-icon" data-tip="PV-Planung, Ertragsanalyse, Netzanschluss">☀️</div>
+      <div class="sk-title"><span class="de">PV-Systemplanung</span><span class="en">PV System Design</span></div>
+      <div class="sk-row"><span class="sk-name">PVsyst</span><div class="sk-bar"><div class="sk-fill" style="--w:78%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">PV SOL</span><div class="sk-bar"><div class="sk-fill" style="--w:72%"></div></div></div>
+      <div class="sk-row"><span class="sk-name"><span class="de">Ertragsanalyse</span><span class="en">Yield Analysis</span></span><div class="sk-bar"><div class="sk-fill" style="--w:80%"></div></div></div>
+      <div class="sk-row"><span class="sk-name"><span class="de">BESS-Auslegung</span><span class="en">BESS Sizing</span></span><div class="sk-bar"><div class="sk-fill" style="--w:75%"></div></div></div>
+    </div>
+    <div class="skill-card" data-animate style="transition-delay:0.16s">
+      <div class="sk-icon" data-tip="Vollständige Automatisierung der Netzstudien">🐍</div>
+      <div class="sk-title"><span class="de">Programmierung & Daten</span><span class="en">Programming & Data</span></div>
+      <div class="sk-row"><span class="sk-name">Python</span><div class="sk-bar"><div class="sk-fill" style="--w:87%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">NumPy / Pandas</span><div class="sk-bar"><div class="sk-fill" style="--w:82%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">Matplotlib / Plotly</span><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">Jupyter Notebook</span><div class="sk-bar"><div class="sk-fill" style="--w:90%"></div></div></div>
+    </div>
+    <div class="skill-card" data-animate style="transition-delay:0.24s">
+      <div class="sk-icon" data-tip="EMS, SCADA-Grundlagen, Smart Grid">📊</div>
+      <div class="sk-title"><span class="de">Energiemanagement</span><span class="en">Energy Management</span></div>
+      <div class="sk-row"><span class="sk-name">EMS</span><div class="sk-bar"><div class="sk-fill" style="--w:70%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">Smart Grid</span><div class="sk-bar"><div class="sk-fill" style="--w:72%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">MATLAB / Simulink</span><div class="sk-bar"><div class="sk-fill" style="--w:70%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">MS Excel</span><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
+    </div>
+    <div class="skill-card" data-animate style="transition-delay:0.32s">
+      <div class="sk-icon" data-tip="2 Jahre tägliche Anwendung bei ACCUTECH LASER">🔧</div>
+      <div class="sk-title"><span class="de">Ingenieur-Software</span><span class="en">Engineering Software</span></div>
+      <div class="sk-row"><span class="sk-name">Siemens NX</span><div class="sk-bar"><div class="sk-fill" style="--w:82%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">CATIA</span><div class="sk-bar"><div class="sk-fill" style="--w:78%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">SolidWorks</span><div class="sk-bar"><div class="sk-fill" style="--w:80%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">AutoCAD</span><div class="sk-bar"><div class="sk-fill" style="--w:75%"></div></div></div>
+    </div>
+    <div class="skill-card" data-animate style="transition-delay:0.40s">
+      <div class="sk-icon">💬</div>
+      <div class="sk-title"><span class="de">Sprachen</span><span class="en">Languages</span></div>
+      <div class="sk-row"><span class="sk-name">🇩🇪 Deutsch B2-C1</span><div class="sk-bar"><div class="sk-fill" style="--w:85%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">🇬🇧 Englisch C1</span><div class="sk-bar"><div class="sk-fill" style="--w:92%"></div></div></div>
+      <div class="sk-row"><span class="sk-name">🇮🇳 Telugu (<span class="de">Muttersprache</span><span class="en">Native</span>)</span><div class="sk-bar"><div class="sk-fill" style="--w:100%"></div></div></div>
+      <div style="margin-top:10px;font-size:0.72rem;color:var(--blue);">Goethe B2 · 22.08.2025</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY ME -->
+<section id="whyme" class="why-section">
+  <div class="section-eyebrow"><span class="de">Warum ich?</span><span class="en">Why Hire Me</span></div>
+  <h2 class="section-title"><span class="de">Was ich Ihrem Team<br>von Tag eins biete</span><span class="en">What I bring to<br>your team from day one</span></h2>
+  <p class="section-sub"><span class="de">Sechs ehrliche Gründe, warum eine Werkstudenten oder Praktikantenstelle mit mir sich lohnt.</span><span class="en">Six honest reasons why a Werkstudent or Praktikant role with me is worth it.</span></p>
+  <div class="why-grid">
+    <div class="why-card" data-animate>
+      <div class="why-icon">🔬</div>
+      <div class="why-title"><span class="de">Ich arbeite bereits wie ein Ingenieur</span><span class="en">I already work like an engineer</span></div>
+      <div class="why-text"><span class="de-block">Beide Netzstudien wurden eigenständig entwickelt, ohne Aufgabe und ohne Betreuer. Ich habe die Methodik gewählt, die Modelle debuggt, die Ergebnisse interpretiert und alles veröffentlicht. Von Tag eins kann ich zu echten Simulationsaufgaben beitragen.</span><span class="en-block">Both grid studies were built independently with no assignment and no supervisor. I chose the methodology, debugged the models, interpreted the results and published everything. From day one I can contribute to real simulation or planning tasks.</span></div>
+    </div>
+    <div class="why-card" data-animate style="transition-delay:0.1s">
+      <div class="why-icon">🐍</div>
+      <div class="why-title"><span class="de">Python + Netzsimulation ist selten</span><span class="en">Python plus power systems is rare</span></div>
+      <div class="why-text"><span class="de-block">Die meisten Ingenieurstudenten kennen entweder Simulationstools oder Python. Ich kombiniere beides: automatisierte Szenariodurchläufe, programmatischer Netzaufbau, Ergebnisauswertung. Genau das brauchen Netzbetreiber und PV-Planer bei der Digitalisierung.</span><span class="en-block">Most engineering students know either simulation tools or Python. I combined both: automated scenario sweeps, programmatic grid building, result postprocessing. Exactly what DSOs and PV planners need as the industry digitalizes.</span></div>
+    </div>
+    <div class="why-card" data-animate style="transition-delay:0.2s">
+      <div class="why-icon">🇩🇪</div>
+      <div class="why-title"><span class="de">Wirklich in Deutschland integriert</span><span class="en">Genuinely integrated in Germany</span></div>
+      <div class="why-text"><span class="de-block">Deutschkenntnisse auf C1-Niveau (Goethe-Zertifikat B2), Studium an einer deutschen Universität, Leben und Arbeiten in Deutschland. Ich verstehe den regulatorischen Kontext: Energiewende, VDE-Normen, Netzbetreiberstruktur. Von Tag eins kommunikationsfähig auf Deutsch.</span><span class="en-block">German at C1 level (Goethe-Zertifikat B2), studying at a German university, living in Germany. I understand the regulatory context: Energiewende, VDE norms, DSO structure. Able to communicate fully in German from day one.</span></div>
+    </div>
+    <div class="why-card" data-animate style="transition-delay:0.3s">
+      <div class="why-icon">☀️</div>
+      <div class="why-title"><span class="de">PV und Netz in einem Profil</span><span class="en">PV and grid in one profile</span></div>
+      <div class="why-text"><span class="de-block">Ich decke beide Seiten der Energiewende ab: PV-Systemplanung (PVsyst, PV SOL, Ertragsanalyse) und Netzseite (Hosting Capacity, Lastfluss, Zeitreihensimulation). Stellen, die jemanden brauchen, der versteht wie eine PV-Anlage das Netz beeinflusst: das bin ich.</span><span class="en-block">I cover both sides of the Energiewende: PV system design (PVsyst, PV SOL, yield analysis) and grid side (hosting capacity, load flow, time-series simulation). Roles needing someone who understands how a PV system impacts the grid: that is me.</span></div>
+    </div>
+    <div class="why-card" data-animate style="transition-delay:0.4s">
+      <div class="why-icon">📈</div>
+      <div class="why-title"><span class="de">Zwei Jahre Berufserfahrung</span><span class="en">Two years professional experience</span></div>
+      <div class="why-text"><span class="de-block">Vor meinem Master habe ich 15 Kundenprojekte von Anfang bis Ende bei ACCUTECH LASER geleitet. Ich weiß, wie man mit Kunden arbeitet, Termine einhält und technische Dokumentationen erstellt. Professionelle Reife neben technischen Fähigkeiten, ungewöhnlich für einen Werkstudenten.</span><span class="en-block">Before my Master's I managed 15 client projects end-to-end at ACCUTECH LASER. I know how to work with clients, manage timelines and write technical documentation. Professional maturity alongside engineering skills, unusual for a Werkstudent.</span></div>
+    </div>
+    <div class="why-card" data-animate style="transition-delay:0.5s">
+      <div class="why-icon">🚀</div>
+      <div class="why-title"><span class="de">Schnell lernend, hohe Eigeninitiative</span><span class="en">Fast learner, high initiative</span></div>
+      <div class="why-text"><span class="de-block">pandapower und OpenDSS habe ich in zwei Wochen ohne jede Simulationserfahrung selbst erlernt. Durch Machen, Scheitern, Debuggen und erneutes Machen. Geben Sie mir ein neues Tool und ich bin innerhalb von Tagen produktiv. Ich warte nicht darauf, unterrichtet zu werden.</span><span class="en-block">I learned pandapower and OpenDSS in two weeks with zero prior simulation experience. By doing, failing, debugging and doing again. Give me a new tool and I will be productive within days. I do not wait to be taught. I figure it out.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Pavan Kalyan Srinivasa Reddy · Power Engineering & Renewable Energy · BTU Cottbus-Senftenberg · 2026</p>
+  <p style="margin-top:8px;"><a href="https://github.com/PavanKalyanSS" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/pavan-kalyan-srinivasa-reddy-110127263/" target="_blank">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:pavankalyan36247@gmail.com">pavankalyan36247@gmail.com</a></p>
+</footer>
+
+<script>
+
+function highlightEmail(e) {
+  e.preventDefault();
+  const section = document.getElementById('contact');
+  const emailBtn = document.getElementById('emailBtn');
+  section.scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    emailBtn.classList.remove('email-highlight');
+    void emailBtn.offsetWidth; // force reflow
+    emailBtn.classList.add('email-highlight');
+  }, 700);
+}
+
+// NAV
+window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+
+// Scroll animations
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, {threshold:0.12});
+document.querySelectorAll('[data-animate]').forEach(el => obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); });
+});
+
+// Language switcher
+function setLang(lang) {
+  document.documentElement.lang = lang;
+  document.getElementById('btnDe').classList.toggle('active', lang==='de');
+  document.getElementById('btnEn').classList.toggle('active', lang==='en');
+  localStorage.setItem('pklang', lang);
+}
+const saved = localStorage.getItem('pklang');
+if(saved) setLang(saved);
+
+// Waveform
+const canvas = document.getElementById('waveform');
+if(canvas){
+  const ctx = canvas.getContext('2d');
+  canvas.width = 480; canvas.height = 110;
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,480,110);
+    ctx.fillStyle='#070E1C'; ctx.fillRect(0,0,480,110);
+    // grid
+    ctx.strokeStyle='rgba(61,158,255,0.08)'; ctx.lineWidth=1;
+    for(let y=10;y<110;y+=20){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(480,y); ctx.stroke(); }
+    // 0.95 limit
+    ctx.strokeStyle='rgba(220,50,50,0.35)'; ctx.setLineDash([5,3]); ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(0,91); ctx.lineTo(480,91); ctx.stroke(); ctx.setLineDash([]);
+    // nominal
+    ctx.strokeStyle='rgba(61,158,255,0.18)'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(0,55); ctx.lineTo(480,55); ctx.stroke();
+    // curve
+    ctx.beginPath(); ctx.strokeStyle='#3D9EFF'; ctx.lineWidth=2.5;
+    ctx.shadowBlur=6; ctx.shadowColor='rgba(61,158,255,0.4)';
+    for(let x=0;x<=480;x++){
+      const p=x/480;
+      const v=1.0+Math.sin((p-0.5)*Math.PI)*0.04+(p>0.7?-Math.sin((p-0.7)*Math.PI*2.5)*0.028:0)+Math.sin(p*Math.PI*6+t)*0.003;
+      const y=55-(v-1.0)*480;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.stroke(); ctx.shadowBlur=0;
+    // fill
+    const g=ctx.createLinearGradient(0,0,0,110);
+    g.addColorStop(0,'rgba(61,158,255,0.12)'); g.addColorStop(1,'rgba(61,158,255,0)');
+    ctx.beginPath();
+    for(let x=0;x<=480;x++){
+      const p=x/480;
+      const v=1.0+Math.sin((p-0.5)*Math.PI)*0.04+(p>0.7?-Math.sin((p-0.7)*Math.PI*2.5)*0.028:0)+Math.sin(p*Math.PI*6+t)*0.003;
+      const y=55-(v-1.0)*480;
+      x===0?ctx.moveTo(x,110):x===1?ctx.lineTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.lineTo(480,110); ctx.closePath(); ctx.fillStyle=g; ctx.fill();
+    // dot
+    const dp=(t*3)%1;
+    const dx=dp*480;
+    const dv=1.0+Math.sin((dp-0.5)*Math.PI)*0.04+(dp>0.7?-Math.sin((dp-0.7)*Math.PI*2.5)*0.028:0)+Math.sin(dp*Math.PI*6+t)*0.003;
+    const dy=55-(dv-1.0)*480;
+    ctx.beginPath(); ctx.arc(dx,dy,5,0,Math.PI*2);
+    ctx.fillStyle=dv<0.95?'#FF4444':'#00FF88';
+    ctx.shadowBlur=12; ctx.shadowColor=dv<0.95?'rgba(255,68,68,0.6)':'rgba(0,255,136,0.6)';
+    ctx.fill(); ctx.shadowBlur=0;
+    const lbl=document.getElementById('voltLabel');
+    if(lbl){ lbl.textContent=`V = ${dv.toFixed(4)} pu`; lbl.style.color=dv<0.95?'#FF4444':'#3D9EFF'; }
+    t+=0.004;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
